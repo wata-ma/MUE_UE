@@ -24,7 +24,8 @@ def build(
     control_shape_rgb,
         
     controller,
-    column_index):
+    column_index
+):
     # ---------------------------------------------------
     # Construction Event
     # ---------------------------------------------------
@@ -150,5 +151,15 @@ def build(
     controller.set_pin_default_value(
         f'{backwards_node}.Root Control Name', f'{root_control_name}', False)
     controller.set_pin_default_value(
+        f"{backwards_node}.End Control Name",
+        f"{end_control_name}",
+        False,
+    )
+    controller.set_pin_default_value(
         f'{backwards_node}.Target Name', f'{target_name}', False)
+    controller.set_pin_default_value(
+        f"{backwards_node}.End Target Name",
+        f"{end_target_name}",
+        False,
+    )
     return spawn_node, forwards_node, backwards_node
