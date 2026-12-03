@@ -162,4 +162,9 @@ def build(
         f"{end_target_name}",
         False,
     )
+    controller.set_pin_default_value(
+        f"{backwards_node}.Parent Control Name",
+        f"{parent_control_name}",
+        False,
+    )
     return spawn_node, forwards_node, backwards_node
