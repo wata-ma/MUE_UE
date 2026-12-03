@@ -4,19 +4,19 @@ import json
 import unreal
 
 import constants
-from rigmodules import root, add_control, spine, clavicle, arm, finger, leg_foot, mouth, eye, eyebrow
+from rigmodules import (
+    root,
+    add_control,
+    spine,
+    clavicle,
+    arm,
+    finger,
+    leg_foot,
+    mouth,
+    eyelid,
+    eyebrow
+)
 
-import importlib
-importlib.reload(root)
-importlib.reload(add_control)
-importlib.reload(spine)
-importlib.reload(clavicle)
-importlib.reload(arm)
-importlib.reload(finger)
-importlib.reload(leg_foot)
-importlib.reload(mouth)
-importlib.reload(eye)
-importlib.reload(eyebrow)
 
 """
 Rig module を飛び越えてのスケール伝播は技術的にできない。
@@ -38,7 +38,7 @@ def main(
     settings_path,
     skm_object_path,
     skeletal_mesh_prefix="SKM_"
-    ):
+):
     settings_path = Path(settings_path.strip('"'))
     with open(settings_path, encoding="utf-8") as f:
         settings_file = json.load(f)
@@ -235,7 +235,7 @@ def main(
                     column_index,
                     controller
                     )
-            elif rig_module == "legFoot":
+            elif rig_module == "legFoot" or rig_module == "":
                 shape = data["fkControlShapeName"]
                 scale = data["fk_control_shape_size"]
                 offset = data["fk_control_shape_offset"]
@@ -275,7 +275,7 @@ def main(
                     controller)
 
             elif rig_module == "eye":
-                cons, forwards, backwards = eye.build(
+                cons, forwards, backwards = eyelid.build(
                     module_name,
                     target,
                     data["control"],
@@ -320,9 +320,23 @@ def main(
             "Finalizing Control Rig...",
         )
         finalize(rig)
+
         old_path = rig.get_path_name()
-        new_path = old_path.replace(skeletal_mesh_prefix, "CR_").replace("_CtrlRig", "")
-        unreal.EditorAssetLibrary.rename_asset(old_path, new_path)
+        package_path = old_path.rsplit("/", 1)[0]
+
+        asset_name = skm_asset.get_name()
+
+        if asset_name.startswith(skeletal_mesh_prefix):
+            asset_name = asset_name[len(skeletal_mesh_prefix):]
+
+        new_path = f"{package_path}/CR_{asset_name}"
+
+        if unreal.EditorAssetLibrary.does_asset_exist(new_path):
+            raise RuntimeError(f"Asset already exists: {new_path}")
+
+        if not unreal.EditorAssetLibrary.rename_asset(old_path, new_path):
+            raise RuntimeError(f"Failed to rename Control Rig: {new_path}")
+
 
 def finalize(rig):
     # Compile / Init / Blueprint Compile
