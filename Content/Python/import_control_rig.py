@@ -130,7 +130,7 @@ def main(
                     controller,
                     column_index
                 )
-            elif rig_module == "addControl":            
+            elif rig_module == "addControl" or rig_module == "head":
                 control_name = data["control"]
                 parent_control = data["parentControl"]
                 control_shape = data["controlShapeName"]
@@ -235,7 +235,7 @@ def main(
                     column_index,
                     controller
                     )
-            elif rig_module == "legFoot" or rig_module == "":
+            elif rig_module == "legFoot" or rig_module == "legRevFoot":
                 shape = data["fkControlShapeName"]
                 scale = data["fk_control_shape_size"]
                 offset = data["fk_control_shape_offset"]
