@@ -19,22 +19,6 @@ from rigmodules import (
 )
 
 
-"""
-Rig module を飛び越えてのスケール伝播は技術的にできない。
-
-Clavicle の子モジュールは、Add Control, Arm, Hand のどれか。
-
-それぞれ条件分岐して処理を書くのは面倒なので、とりあえず、
-Arm を子とする ClavicleArm モジュールを作る？
-
-if rig_module == "addControl":
-    apply_dummy_space = False
-    if parent_rig_module == "clavicle":
-        apply_dummy_space = True
-elif rig_module == "arm":
-    ...
-"""
-
 def main(
     settings_path,
     skm_object_path,
@@ -199,7 +183,6 @@ def main(
                 scale = data["fk_control_shape_size"]
                 offset = data["fk_control_shape_offset"]
                 ctrl = data["fkControl"]
-                create_dummy_space = data["create_dummy_space"]
                 target_parent = data["parent_target"]
                 cons, forwards, backwards = arm.build(
                     module_name,
@@ -213,8 +196,8 @@ def main(
                     ctrl,
                     column_index,
                     controller,
-                    create_dummy_space,
-                    target_parent)
+                    target_parent
+                )
 
             elif rig_module == "hand":
                 end_target = data["endTarget"]
