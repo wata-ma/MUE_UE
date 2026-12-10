@@ -14,6 +14,7 @@ from rigmodules import (
     leg_foot,
     mouth,
     eyelid,
+    eyeball,
     eyebrow
 )
 
@@ -286,6 +287,20 @@ def main(
                     data["control_shape_rgb"],
                     column_index,
                     controller)
+
+            elif rig_module == "eyeball":
+                cons, forwards, backwards = eyeball.build(
+                    module_name,
+                    target,
+                    data["control"],
+                    parent_control,
+                    data["controlShapeName"],
+                    data["control_shape_size"],
+                    data["control_shape_offset"],
+                    data["control_shape_rgb"],
+                    column_index,
+                    controller
+                )
 
             elif rig_module == "eyebrow":
                 cons, forwards, backwards = eyebrow.build(

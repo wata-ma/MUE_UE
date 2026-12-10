@@ -74,7 +74,7 @@ def build(
     forwards_node = f"{module_name}_forwards"
     controller.add_external_function_reference_node(
         '/MUE_UE/FunctionLibrary.FunctionLibrary_C',
-        'mue_eyelid_forwardsSolve',
+        'mue_eyelid',
         unreal.Vector2D(
             column_index*constants.NODE_SPACING_X,
             constants.FORWARDS_SOLVE_Y),

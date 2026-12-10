@@ -126,14 +126,10 @@ def build(
         f'{forwards_node}.Root Control Name', f'{root_control_name}', False)
     controller.set_pin_default_value(
         f'{forwards_node}.End Control Name', f'{end_control_name}', False)
-    controller.set_pin_default_value(
-        f'{forwards_node}.Parent Control Name', f'{parent_control_name}', False)
         
     controller.set_pin_default_value(
         f'{forwards_node}.Target Name', f'{target_name}', False)
-    controller.set_pin_default_value(
-        f'{forwards_node}.Parent Target Name', f'{parent_target_name}', False)
-    
+
     # ---------------------------------------------------
     # Backwards Solve
     # ---------------------------------------------------
@@ -162,9 +158,5 @@ def build(
         f"{end_target_name}",
         False,
     )
-    controller.set_pin_default_value(
-        f"{backwards_node}.Parent Control Name",
-        f"{parent_control_name}",
-        False,
-    )
+
     return spawn_node, forwards_node, backwards_node
