@@ -274,7 +274,7 @@ def main(
                     column_index,
                     controller)
 
-            elif rig_module == "eye":
+            elif rig_module == "eyelid":
                 cons, forwards, backwards = eyelid.build(
                     module_name,
                     target,
