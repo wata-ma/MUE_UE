@@ -14,25 +14,10 @@ from rigmodules import (
     leg_foot,
     mouth,
     eyelid,
+    eyeball,
     eyebrow
 )
 
-
-"""
-Rig module を飛び越えてのスケール伝播は技術的にできない。
-
-Clavicle の子モジュールは、Add Control, Arm, Hand のどれか。
-
-それぞれ条件分岐して処理を書くのは面倒なので、とりあえず、
-Arm を子とする ClavicleArm モジュールを作る？
-
-if rig_module == "addControl":
-    apply_dummy_space = False
-    if parent_rig_module == "clavicle":
-        apply_dummy_space = True
-elif rig_module == "arm":
-    ...
-"""
 
 def main(
     settings_path,
@@ -130,7 +115,7 @@ def main(
                     controller,
                     column_index
                 )
-            elif rig_module == "addControl":            
+            elif rig_module == "addControl" or rig_module == "head":
                 control_name = data["control"]
                 parent_control = data["parentControl"]
                 control_shape = data["controlShapeName"]
@@ -198,7 +183,6 @@ def main(
                 scale = data["fk_control_shape_size"]
                 offset = data["fk_control_shape_offset"]
                 ctrl = data["fkControl"]
-                create_dummy_space = data["create_dummy_space"]
                 target_parent = data["parent_target"]
                 cons, forwards, backwards = arm.build(
                     module_name,
@@ -212,8 +196,8 @@ def main(
                     ctrl,
                     column_index,
                     controller,
-                    create_dummy_space,
-                    target_parent)
+                    target_parent
+                )
 
             elif rig_module == "hand":
                 end_target = data["endTarget"]
@@ -235,7 +219,7 @@ def main(
                     column_index,
                     controller
                     )
-            elif rig_module == "legFoot" or rig_module == "":
+            elif rig_module == "legFoot" or rig_module == "legRevFoot":
                 shape = data["fkControlShapeName"]
                 scale = data["fk_control_shape_size"]
                 offset = data["fk_control_shape_offset"]
@@ -274,7 +258,7 @@ def main(
                     column_index,
                     controller)
 
-            elif rig_module == "eye":
+            elif rig_module == "eyelid":
                 cons, forwards, backwards = eyelid.build(
                     module_name,
                     target,
@@ -286,6 +270,20 @@ def main(
                     data["control_shape_rgb"],
                     column_index,
                     controller)
+
+            elif rig_module == "eyeball":
+                cons, forwards, backwards = eyeball.build(
+                    module_name,
+                    target,
+                    data["control"],
+                    parent_control,
+                    data["controlShapeName"],
+                    data["control_shape_size"],
+                    data["control_shape_offset"],
+                    data["control_shape_rgb"],
+                    column_index,
+                    controller
+                )
 
             elif rig_module == "eyebrow":
                 cons, forwards, backwards = eyebrow.build(

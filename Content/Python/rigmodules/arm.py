@@ -17,8 +17,7 @@ def build(
     control_name_array,
     column_index,
     controller,
-    
-    create_dummy_space,
+
     parent_target_name=None):
     # Construction
     spawn_node = f"{module_name}_spawn"
@@ -66,9 +65,7 @@ def build(
         f'{spawn_node}.Control Shape RGB.G', f'{control_shape_rgb[1]}', False)
     controller.set_pin_default_value(
         f'{spawn_node}.Control Shape RGB.B', f'{control_shape_rgb[2]}', False)
-    
-    controller.set_pin_default_value(
-        f'{spawn_node}.Create Dummy Space', f'{create_dummy_space}', False)
+
     controller.set_pin_default_value(
         f'{spawn_node}.Parent Target Name', f'{parent_target_name}', False)
 

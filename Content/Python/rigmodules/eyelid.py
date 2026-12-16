@@ -19,7 +19,7 @@ def build(
     spawn_node = f"{module_name}_spawn"
     controller.add_external_function_reference_node(
         '/MUE_UE/FunctionLibrary.FunctionLibrary_C',
-        'mue_eye_spawn',
+        'mue_eyelid_spawn',
         unreal.Vector2D(
             column_index*constants.NODE_SPACING_X,
             constants.CONSTRUCTION_Y),
@@ -74,7 +74,7 @@ def build(
     forwards_node = f"{module_name}_forwards"
     controller.add_external_function_reference_node(
         '/MUE_UE/FunctionLibrary.FunctionLibrary_C',
-        'mue_eye',
+        'mue_eyelid',
         unreal.Vector2D(
             column_index*constants.NODE_SPACING_X,
             constants.FORWARDS_SOLVE_Y),
@@ -97,7 +97,7 @@ def build(
     backwards_node = f"{module_name}_backwards"
     controller.add_external_function_reference_node(
         '/MUE_UE/FunctionLibrary.FunctionLibrary_C',
-        'mue_eye_backwardsSolve',
+        'mue_eyelid_backwardsSolve',
         unreal.Vector2D(
             column_index*constants.NODE_SPACING_X,
             constants.BACKWARDS_SOLVE_Y),

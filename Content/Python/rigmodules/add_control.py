@@ -71,9 +71,6 @@ def build(
         f'{root_forwards_node}.Target Name', f'{target_name}', False)
     controller.set_pin_default_value(
         f'{root_forwards_node}.Control Name', f'{control_name}', False)
-    controller.set_pin_default_value(
-        f'{root_forwards_node}.Parent Control Name', f'{parent_control_name}', False)
-
 
     # -------------------------------------------------------------------------
     # Backwards Solve
